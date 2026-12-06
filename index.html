@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="한영외국어고등학교 통학버스 노선과 정류장 정보를 확인하세요.">
+  <title>한영외고 통학버스 노선 안내</title>
+  <link rel="preconnect" href="https://oapi.map.naver.com">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="routes.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="한영외고 통학버스 노선 안내 홈">
+      <img class="brand-logo" src="hanyoung-logo.png" width="220" height="42" alt="">
+    </a>
+    <div class="topbar-actions">
+      <span class="service-label"><span class="live-dot"></span> 2026학년도 노선</span>
+      <div class="font-controls" role="group" aria-label="글자 크기 조절">
+        <button id="decreaseFont" type="button" aria-label="글자 크기 줄이기">가−</button>
+        <output id="fontSize" aria-label="현재 글자 크기">110%</output>
+        <button id="increaseFont" type="button" aria-label="글자 크기 키우기">가+</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="route-picker" aria-label="노선 선택">
+      <div class="section-heading">
+        <div><span class="step">01</span><h2>노선 선택</h2></div>
+        <div class="route-search">
+          <input id="routeSearch" type="search" aria-label="노선·정류장 검색" placeholder="노선·정류장 검색" aria-controls="routeButtons" autocomplete="off">
+        </div>
+      </div>
+      <p class="search-status" id="routeSearchStatus" role="status" hidden></p>
+      <div class="route-buttons" id="routeButtons"></div>
+    </section>
+
+    <section class="route-summary" id="routeSummary" aria-live="polite"></section>
+
+    <section class="content-grid">
+      <div class="stops-panel panel">
+        <div class="panel-heading">
+          <div><span class="step">02</span><h2>정류장과 도착 예정 시각</h2></div>
+          <span class="stop-count" id="stopCount"></span>
+        </div>
+        <div class="stop-list-wrap">
+          <ol class="stop-list" id="stopList"></ol>
+        </div>
+        <div class="school-destination">
+          <span class="destination-icon" aria-hidden="true">◆</span>
+          <div><strong>한영외국어고등학교</strong><span>도착 예정 07:35</span></div>
+          <span class="destination-badge">도착</span>
+        </div>
+        <p class="schedule-note">※ 정류장 시각은 안내 이미지 기준이며, 도로 상황에 따라 달라질 수 있습니다.</p>
+      </div>
+
+      <div class="map-panel panel">
+        <div class="panel-heading map-heading">
+          <div><span class="step">03</span><h2>노선 지도</h2></div>
+          <button class="map-fit" id="fitMap" type="button" title="노선 전체 보기" aria-label="노선 전체 보기">⤢ <span>전체 보기</span></button>
+        </div>
+        <div class="map-wrap">
+          <div id="map" role="application" aria-label="선택한 통학버스 노선 지도"></div>
+          <div class="map-status" id="mapStatus" role="status"></div>
+        </div>
+        <div class="map-legend"><span class="legend-line" id="legendLine"></span><span id="legendText"></span><span class="school-legend"><i></i> 학교</span></div>
+      </div>
+    </section>
+
+    <section class="notice-card">
+      <span class="notice-icon" aria-hidden="true">i</span>
+      <div><strong>지도상의 승차 위치는 추정입니다</strong><p>서울시 버스정류소 자료와 주변 시설의 공개 주소를 바탕으로 표시했습니다. 실제 승차 위치는 학교 안내를 확인하세요.</p></div>
+    </section>
+  </main>
+
+  <footer class="footer">한영외국어고등학교 통학버스 노선 안내 <span>·</span> 지도 데이터는 학교 확인 후 업데이트됩니다.</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
